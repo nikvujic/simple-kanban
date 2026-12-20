@@ -63,6 +63,6 @@ src/
 
 ## Configuration
 
-The API base URL is hardcoded to `http://localhost:17600/api` in [src/services/apiService.ts](src/services/apiService.ts). Update it there for non-local deployments.
+The API base URL comes from the `VITE_API_URL` environment variable (default `http://localhost:17600/api`). Set it in `.env.local` (see [.env.example](.env.example)) or in the build environment. Vite bakes it into the bundle at build time, so changing it requires a rebuild.
 
 Auth tokens and guest data are stored in `localStorage` under the `sk_` prefix (`sk_token`, `sk_auth`, `sk_data`, `sk_theme`).
