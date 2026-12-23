@@ -39,22 +39,18 @@ export default function BoardsPage() {
   }, [dispatch, authMode]);
 
   const selectedBoard = boards.find((b) => b.id === selectedBoardId) ?? null;
+  const boardExists = selectedBoard !== null;
 
   useEffect(() => {
     if (authMode === null) return;
     if (isBoardsLoading) return;
-    if (selectedBoardId) {
+    if (selectedBoardId && boardExists) {
       dispatch(loadBoardContent(selectedBoardId));
     }
-  }, [selectedBoardId, dispatch, authMode, isBoardsLoading]);
+  }, [selectedBoardId, boardExists, dispatch, authMode, isBoardsLoading]);
 
   const [hasFadedLists, setHasFadedLists] = useState(false);
 
-  useEffect(() => {
-    if (!isBoardsLoading && selectedBoardId && !selectedBoard) {
-      navigate('/', { replace: true });
-    }
-  }, [isBoardsLoading, selectedBoardId, selectedBoard, navigate]);
   const [isDndDragging, setIsDndDragging] = useState(false);
   const { ref: listsRef, onMouseDown: listsMouseDown, onMouseMove: listsMouseMove, onMouseUp: listsMouseUp, onMouseLeave: listsMouseLeave } = useDragScroll(isDndDragging);
 
@@ -259,15 +255,11 @@ export default function BoardsPage() {
                   </div>
                 )}
               </>
-            ) : selectedBoardId && contentError ? (
+            ) : selectedBoardId && !isBoardsLoading && !boardsError ? (
               <div className="board-view-empty">
-                <p>Failed to load board content</p>
-                <button className="btn-retry" onClick={() => dispatch(loadBoardContent(selectedBoardId))}>
-                  <RefreshCw size={13} strokeWidth={2} />
-                  Retry
-                </button>
+                <p>Board not found</p>
               </div>
-            ) : selectedBoardId ? (
+            ) : selectedBoardId && isBoardsLoading ? (
               <div className="board-view-loading">
                 <div className="spinner" />
               </div>

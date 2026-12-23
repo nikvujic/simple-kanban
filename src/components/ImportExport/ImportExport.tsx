@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { useAppDispatch } from '../../hooks/useAppDispatch';
 import { exportData, importData } from '../../store/boardsSlice';
 import ConfirmModal from '../ConfirmModal/ConfirmModal';
@@ -12,6 +13,7 @@ type ImportState =
 
 export default function ImportExport() {
   const dispatch = useAppDispatch();
+  const navigate = useNavigate();
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [state, setState] = useState<ImportState>({ step: 'idle' });
 
@@ -56,6 +58,7 @@ export default function ImportExport() {
     try {
       await dispatch(importData(json)).unwrap();
       setState({ step: 'idle' });
+      navigate('/');
     } catch {
       setState({ step: 'error', kind: 'api' });
     }

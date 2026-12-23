@@ -8,6 +8,7 @@ import ProtectedRoute from './router/ProtectedRoute';
 // import LandingPage from './pages/LandingPage/LandingPage';
 import LoginPage from './pages/LoginPage/LoginPage';
 import BoardsPage from './pages/BoardsPage/BoardsPage';
+import NotFoundPage from './pages/NotFoundPage/NotFoundPage';
 import ToastHost from './components/ToastHost/ToastHost';
 
 function AppInitializer() {
@@ -29,6 +30,7 @@ function AppRoutes() {
           <Route path="/" element={<BoardsPage />} />
           <Route path="/:boardId" element={<BoardsPage />} />
         </Route>
+        <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </BrowserRouter>
   );
